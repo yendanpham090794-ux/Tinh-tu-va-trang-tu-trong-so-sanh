@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tính từ vs Trạng từ</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F6F2;--card:#FFF;--border:#E5E2D9;--border2:#D8D4CB;
+  --text:#1A1916;--text2:#6B6860;--text3:#9C9A93;
+  --blue:#1A5FA8;--blue-bg:#EBF3FC;--blue-bd:#BADAF5;
+  --green:#27500A;--green-bg:#EAF3DE;--green-bd:#97C459;
+  --purple:#3C3489;--purple-bg:#EEEDFE;--purple-bd:#AFA9EC;
+  --orange:#633806;--orange-bg:#FAEEDA;--orange-bd:#FAC775;
+  --red:#791F1F;--red-bg:#FCEBEB;--red-bd:#F09595;
+  --r:10px;--rs:7px;
+}
+body{background:var(--bg);font-family:'Be Vietnam Pro',sans-serif;color:var(--text);min-height:100vh}
+#info-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1.5rem}
+.info-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.5rem 2rem;max-width:440px;width:100%;box-shadow:0 4px 24px rgba(0,0,0,.07)}
+.info-logo{font-size:36px;text-align:center;margin-bottom:.4rem}
+.info-title{font-size:22px;font-weight:700;text-align:center;margin-bottom:.3rem}
+.info-sub{font-size:13px;color:var(--text2);text-align:center;margin-bottom:1.8rem}
+.info-label{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem;display:block}
+.info-input{width:100%;padding:10px 14px;border:1px solid var(--border2);border-radius:var(--rs);font-family:inherit;font-size:14px;color:var(--text);background:var(--bg);outline:none;transition:.15s}
+.info-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(26,95,168,.1)}
+.info-field{margin-bottom:1.1rem}
+.info-start{width:100%;padding:12px;background:var(--purple);color:#fff;border:none;border-radius:var(--r);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;margin-top:.4rem}
+.info-start:hover{background:#2d2870}
+#main-screen{display:none}
+.header{background:var(--card);border-bottom:1px solid var(--border);padding:.65rem 1.25rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.h-av{width:32px;height:32px;border-radius:50%;background:var(--purple-bg);border:1px solid var(--purple-bd);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--purple)}
+.h-info{flex:1;min-width:0}
+.h-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-topic{font-size:11px;color:var(--text3)}
+.h-exit{padding:5px 11px;border:1px solid var(--border2);border-radius:6px;background:transparent;font-family:inherit;font-size:12px;color:var(--text2);cursor:pointer}
+.wrap{max-width:780px;margin:0 auto;padding:1rem 1rem 3rem}
+.tbar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:.45rem}
+.tb{padding:6px 13px;border-radius:6px;border:none;background:transparent;color:var(--text2);cursor:pointer;font-size:12px;font-weight:500;font-family:inherit;transition:.15s}
+.tb:hover{background:var(--bg)}
+.tb.on{background:var(--purple-bg);color:var(--purple);font-weight:600}
+.sec{display:none}.sec.on{display:block}
+.hero{border-radius:var(--r);padding:1.4rem;margin-bottom:1rem;background:var(--card);border:2px solid var(--purple-bd)}
+.hero-title{font-size:11px;font-weight:700;color:var(--purple);margin-bottom:1rem;letter-spacing:.05em;text-transform:uppercase}
+.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.rule-grid,.warn-grid{grid-template-columns:1fr}}
+.rule-box{border-radius:var(--rs);padding:1.1rem 1.25rem}
+.rb-green{background:var(--green-bg);border:2px solid var(--green-bd)}
+.rb-red{background:var(--red-bg);border:2px solid var(--red-bd)}
+.rb-green .rb-tag{display:inline-block;background:#27500A;color:#EAF3DE;font-size:11px;font-weight:600;padding:2px 10px;border-radius:20px;margin-bottom:.6rem}
+.rb-red .rb-tag{display:inline-block;background:#791F1F;color:#FCEBEB;font-size:11px;font-weight:600;padding:2px 10px;border-radius:20px;margin-bottom:.6rem}
+.rb-formula{font-size:15px;font-weight:600;margin-bottom:.5rem}
+.rb-green .rb-formula{color:#27500A}.rb-red .rb-formula{color:#791F1F}
+.rb-sub{font-size:12px;margin-bottom:.65rem}
+.rb-green .rb-sub{color:#3B6D11}.rb-red .rb-sub{color:#A32D2D}
+.rb-ex{font-size:13px;font-style:italic;line-height:1.9}
+.rb-green .rb-ex{color:#27500A}.rb-red .rb-ex{color:#791F1F}
+.rb-ex b{font-style:normal}
+.be-list{background:var(--blue-bg);border:1px solid var(--blue-bd);border-radius:var(--rs);padding:.85rem 1.1rem;margin-bottom:1rem}
+.btitle{font-weight:600;font-size:13px;color:var(--blue);margin-bottom:.5rem}
+.be-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:.4rem}
+.chip{background:var(--blue);color:#EBF3FC;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500}
+.warn-box{background:var(--orange-bg);border:1px solid var(--orange-bd);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1rem}
+.wtitle{font-size:13px;font-weight:600;color:var(--orange);margin-bottom:.65rem}
+.warn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wcard{background:#fff;border:1px solid var(--orange-bd);border-radius:var(--rs);padding:.75rem}
+.wcard .ww{font-size:14px;font-weight:600;color:#854F0B;margin-bottom:3px}
+.wcard .wdef{font-size:12px;color:var(--orange);margin-bottom:4px}
+.wcard .wex{font-size:12px;font-style:italic;color:var(--text2);line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-bottom:.85rem}
+.card h3{font-size:14px;font-weight:600;margin-bottom:.7rem}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:var(--bg);color:var(--text2);font-weight:600;padding:7px 9px;border:1px solid var(--border);text-align:center;font-size:12px}
+.tbl td{padding:7px 9px;border:1px solid var(--border);line-height:1.5;vertical-align:middle}
+.tbl td.c{text-align:center}
+.tbl tr:nth-child(even) td{background:var(--bg)}
+.ok-t{color:#27500A;font-weight:600}.no-t{color:#791F1F;font-weight:600}
+.sbar{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:.8rem 1.1rem;margin-bottom:.85rem;display:flex;align-items:center;gap:12px}
+.snum{font-size:20px;font-weight:700}.slbl{font-size:12px;color:var(--text3)}
+.rbtn{margin-left:auto;padding:5px 12px;border-radius:6px;border:1px solid var(--border2);background:var(--card);cursor:pointer;font-size:12px;color:var(--text2);font-family:inherit}
+.rbtn:hover{background:var(--bg)}
+.qc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-bottom:.7rem}
+.qm{display:flex;align-items:center;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+.qn{font-size:11px;color:var(--text3);font-weight:600}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600}
+.bg-g{background:var(--green-bg);color:#27500A}
+.bg-r{background:var(--red-bg);color:#791F1F}
+.bg-a{background:var(--orange-bg);color:var(--orange)}
+.bg-p{background:var(--purple-bg);color:var(--purple)}
+.qt-text{font-size:14px;margin-bottom:.8rem;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:5px}
+.opt{padding:8px 12px;border-radius:var(--rs);border:1px solid var(--border);font-size:13px;cursor:pointer;transition:.15s;background:var(--card);color:var(--text);text-align:left;line-height:1.5;font-family:inherit}
+.opt:hover:not(.lk){background:var(--bg);border-color:var(--border2)}
+.opt.ok{background:#E5F4ED;border-color:#5DC48A;color:#155535}
+.opt.no{background:var(--red-bg);border-color:var(--red-bd);color:var(--red)}
+.opt.lk{cursor:default}
+.xp{margin-top:.65rem;padding:.65rem;background:var(--bg);border-radius:6px;font-size:12px;color:var(--text2);line-height:1.6;display:none}
+.xp.sh{display:block}
+.xp b{font-weight:600;color:var(--text)}
+.res{border-radius:var(--r);padding:1.4rem 1.5rem;margin-top:.85rem;display:none}
+.res.sh{display:block}
+.res.pass{background:#E5F4ED;border:1px solid #5DC48A}
+.res.warn2{background:var(--orange-bg);border:1px solid var(--orange-bd)}
+.res.fail{background:var(--red-bg);border:1px solid var(--red-bd)}
+.res-sc{font-size:28px;font-weight:700;margin-bottom:2px}
+.res.pass .res-sc{color:#155535}.res.warn2 .res-sc{color:var(--orange)}.res.fail .res-sc{color:var(--red)}
+.res-msg{font-size:13px;font-weight:600}
+.res.pass .res-msg{color:#1a6640}.res.warn2 .res-msg{color:var(--orange)}.res.fail .res-msg{color:var(--red)}
+.res-sub{font-size:12px;color:var(--text2);margin-top:3px}
+.res-err{margin-top:.9rem;background:rgba(255,255,255,.6);border-radius:var(--rs);padding:.8rem 1rem}
+.res-err h4{font-size:12px;font-weight:700;color:var(--text2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.6rem}
+.res-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem}
+.res-btn{padding:8px 14px;border-radius:var(--rs);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;border:1px solid;transition:.15s}
+.btn-retry{background:#fff;border-color:var(--border2);color:var(--text2)}.btn-retry:hover{background:var(--bg)}
+.btn-sheet{background:var(--blue);border-color:var(--blue);color:#fff}.btn-sheet:hover{background:#154d8a}
+.btn-review{background:var(--orange-bg);border-color:var(--orange-bd);color:var(--orange)}.btn-review:hover{background:#fae0bb}
+#review-screen,#practice-screen{display:none;position:fixed;inset:0;background:rgba(20,18,15,.45);z-index:100;overflow-y:auto;padding:1.5rem 1rem}
+.ov-box{background:var(--card);border-radius:16px;max-width:640px;margin:0 auto;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.ov-head{padding:1.1rem 1.4rem;display:flex;align-items:center;justify-content:space-between}
+.ov-head.orange{background:var(--orange-bg);border-bottom:1px solid var(--orange-bd)}
+.ov-head.purple{background:var(--purple-bg);border-bottom:1px solid var(--purple-bd)}
+.ov-head h3{font-size:15px;font-weight:700}
+.ov-head.orange h3{color:var(--orange)}.ov-head.purple h3{color:var(--purple)}
+.ov-close{padding:4px 10px;border-radius:6px;background:transparent;cursor:pointer;font-family:inherit;font-size:12px;border:1px solid}
+.ov-head.orange .ov-close{border-color:var(--orange-bd);color:var(--orange)}
+.ov-head.purple .ov-close{border-color:var(--purple-bd);color:var(--purple)}
+.ov-body{padding:1rem 1.4rem 1.4rem}
+.rv-lbl{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:.7rem}
+.rv-qc{background:var(--bg);border:1px solid var(--border);border-radius:var(--rs);padding:.9rem 1rem;margin-bottom:.7rem}
+.rv-q{font-size:13px;line-height:1.55;margin-bottom:.6rem}
+.rv-ans{font-size:12px;padding:5px 10px;border-radius:6px;margin-bottom:4px}
+.rv-wrong{background:var(--red-bg);color:var(--red)}.rv-correct{background:#E5F4ED;color:#155535}
+.rv-exp{font-size:11px;color:var(--text2);margin-top:.5rem;line-height:1.55}
+</style>
+</head>
+<body>
+
+<div id="info-screen">
+  <div class="info-box">
+    <div class="info-logo">✏️</div>
+    <div class="info-title">Tính từ vs Trạng từ</div>
+    <div class="info-sub">Nhập thông tin để bắt đầu luyện tập</div>
+    <div class="info-field">
+      <label class="info-label">Họ và tên học sinh</label>
+      <input class="info-input" id="inp-name" type="text" placeholder="VD: Nguyễn Văn An" maxlength="60" autocomplete="off"/>
+    </div>
+    <div class="info-field">
+      <label class="info-label">Tên chuyên đề / Lớp</label>
+      <input class="info-input" id="inp-topic" type="text" placeholder="VD: Adj vs Adv – Lớp 9A" maxlength="80" autocomplete="off"/>
+    </div>
+    <button class="info-start" onclick="startApp()">Bắt đầu học ▶</button>
+  </div>
+</div>
+
+<div id="main-screen">
+  <div class="header">
+    <div class="h-av" id="h-av">?</div>
+    <div class="h-info">
+      <div class="h-name" id="h-name">—</div>
+      <div class="h-topic" id="h-topic">—</div>
+    </div>
+    <button class="h-exit" onclick="exitApp()">← Đổi thông tin</button>
+  </div>
+  <div class="wrap">
+    <div class="tbar">
+      <button class="tb on"  onclick="sw('th')">📖 Lý thuyết</button>
+      <button class="tb"     onclick="sw('tq')">✅ Trắc nghiệm lý thuyết (12 câu)</button>
+      <button class="tb"     onclick="sw('qt')">📝 Bài tập luyện tập (16 câu)</button>
+    </div>
+
+    <div id="th" class="sec on">
+      <div class="hero">
+        <div class="hero-title">⚡ Mẹo vàng — ghi nhớ ngay</div>
+        <div class="rule-grid">
+          <div class="rule-box rb-green">
+            <span class="rb-tag">To be / look / seem / feel / become...</span>
+            <div class="rb-formula">Linking verb + <span style="background:#27500A;color:#EAF3DE;padding:2px 8px;border-radius:4px;font-size:14px">ADJ</span></div>
+            <div class="rb-sub">Tính từ mô tả CHỦ NGỮ</div>
+            <div class="rb-ex">She <b>is</b> <b>careful</b>.<br>He <b>looks</b> <b>tired</b>.<br>The food <b>smells</b> <b>good</b>.<br>She <b>became</b> <b>famous</b>.</div>
+          </div>
+          <div class="rule-box rb-red">
+            <span class="rb-tag">Động từ thường (drives, runs, speaks...)</span>
+            <div class="rb-formula">Action verb + <span style="background:#791F1F;color:#FCEBEB;padding:2px 8px;border-radius:4px;font-size:14px">ADV</span></div>
+            <div class="rb-sub">Trạng từ mô tả HÀNH ĐỘNG (= adj + ly)</div>
+            <div class="rb-ex">She <b>drives</b> <b>carefully</b>.<br>He <b>runs</b> <b>quickly</b>.<br>She <b>speaks</b> <b>fluently</b>.<br>He <b>works</b> <b>hard</b>.</div>
+          </div>
+        </div>
+      </div>
+      <div class="be-list">
+        <div class="btitle">Động từ nối (Linking verbs) — đi với TÍNH TỪ, không phải trạng từ</div>
+        <div style="font-size:12px;color:#185FA5;margin-bottom:6px">Các động từ này <b>không phải hành động</b> — chúng nối chủ ngữ với đặc điểm của nó</div>
+        <div class="be-chips">
+          <span class="chip">be (is/am/are/was/were)</span><span class="chip">look</span><span class="chip">seem</span>
+          <span class="chip">feel</span><span class="chip">become</span><span class="chip">appear</span>
+          <span class="chip">smell</span><span class="chip">taste</span><span class="chip">sound</span>
+          <span class="chip">get (trở nên)</span><span class="chip">remain</span><span class="chip">stay</span>
+        </div>
+      </div>
+      <div class="warn-box">
+        <div class="wtitle">⚠️ Những từ dễ nhầm nhất trong đề thi</div>
+        <div class="warn-grid">
+          <div class="wcard"><div class="ww">good / well</div><div class="wdef">good = tính từ &nbsp;|&nbsp; well = trạng từ</div><div class="wex">She is a <b>good</b> driver. (adj trước N)<br>She drives <b>well</b>. (adv sau động từ)<br>She <b>looks good</b>. (adj sau linking verb)</div></div>
+          <div class="wcard"><div class="ww">hard / hardly</div><div class="wdef">hard = trạng từ (chăm chỉ) &nbsp;|&nbsp; hardly = hầu như không</div><div class="wex">He works <b>hard</b>. (= chăm chỉ)<br>He <b>hardly</b> works. (= gần như không làm)<br>→ Nghĩa hoàn toàn trái ngược!</div></div>
+          <div class="wcard"><div class="ww">fast / fastly</div><div class="wdef">fast = cả adj lẫn adv, KHÔNG có "fastly"</div><div class="wex">He is a <b>fast</b> runner. (adj)<br>He runs <b>fast</b>. (adv)<br>✗ He runs <b>fastly</b>. — SAI!</div></div>
+          <div class="wcard"><div class="ww">careful / carefully</div><div class="wdef">careful = adj &nbsp;|&nbsp; carefully = adv</div><div class="wex">She is <b>careful</b>. (adj — to be)<br>She drives <b>carefully</b>. (adv — drives)<br>→ Bẫy hay gặp nhất!</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>So sánh hơn: adj hay adv? — nhìn vào động từ</h3>
+        <table class="tbl">
+          <tr><th>Câu gốc</th><th>Động từ</th><th>Dùng</th><th>So sánh hơn đúng</th></tr>
+          <tr><td>She <b>drives</b> carefully.</td><td class="c">drives<br><span style="font-size:11px;color:var(--text3)">động từ thường</span></td><td class="c"><span class="no-t">ADV</span></td><td>She drives <span class="ok-t">more carefully</span> than him.</td></tr>
+          <tr><td>She <b>is</b> careful.</td><td class="c">is (to be)<br><span style="font-size:11px;color:var(--text3)">linking verb</span></td><td class="c"><span class="ok-t">ADJ</span></td><td>She is <span class="ok-t">more careful</span> than him.</td></tr>
+          <tr><td>He <b>runs</b> fast.</td><td class="c">runs<br><span style="font-size:11px;color:var(--text3)">động từ thường</span></td><td class="c"><span class="no-t">ADV</span></td><td>He runs <span class="ok-t">faster</span> than me.</td></tr>
+          <tr><td>She <b>looks</b> happy.</td><td class="c">looks<br><span style="font-size:11px;color:var(--text3)">linking verb</span></td><td class="c"><span class="ok-t">ADJ</span></td><td>She looks <span class="ok-t">happier</span> than before.</td></tr>
+          <tr><td>He <b>speaks</b> fluently.</td><td class="c">speaks<br><span style="font-size:11px;color:var(--text3)">động từ thường</span></td><td class="c"><span class="no-t">ADV</span></td><td>He speaks <span class="ok-t">more fluently</span> than her.</td></tr>
+          <tr><td>The food <b>smells</b> good.</td><td class="c">smells<br><span style="font-size:11px;color:var(--text3)">linking verb</span></td><td class="c"><span class="ok-t">ADJ</span></td><td>This food smells <span class="ok-t">better</span> than that.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div id="tq" class="sec"></div>
+    <div id="qt" class="sec"></div>
+  </div>
+</div>
+
+<div id="review-screen">
+  <div class="ov-box">
+    <div class="ov-head orange"><h3>⚠️ Phân tích lỗi sai</h3><button class="ov-close" onclick="closeReview()">✕ Đóng</button></div>
+    <div class="ov-body" id="review-body"></div>
+  </div>
+</div>
+<div id="practice-screen">
+  <div class="ov-box">
+    <div class="ov-head purple"><h3>🔁 Luyện lại phần hay sai</h3><button class="ov-close" onclick="closePractice()">✕ Đóng</button></div>
+    <div class="ov-body" id="practice-body"></div>
+  </div>
+</div>
+
+<script>
+let userName='',userTopic='';
+function startApp(){
+  const n=document.getElementById('inp-name').value.trim();
+  const t=document.getElementById('inp-topic').value.trim();
+  if(!n){document.getElementById('inp-name').focus();return;}
+  userName=n;userTopic=t||'Tính từ vs Trạng từ';
+  document.getElementById('h-name').textContent=userName;
+  document.getElementById('h-topic').textContent=userTopic;
+  document.getElementById('h-av').textContent=(userName.trim().split(/\s+/).pop()||'?')[0].toUpperCase();
+  document.getElementById('info-screen').style.display='none';
+  document.getElementById('main-screen').style.display='block';
+}
+function exitApp(){document.getElementById('main-screen').style.display='none';document.getElementById('info-screen').style.display='flex';}
+
+const TABS=['th','tq','qt'];
+function sw(id){
+  document.querySelectorAll('.tb').forEach((t,i)=>t.classList.toggle('on',TABS[i]===id));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(id==='tq'&&!document.getElementById('tq')._init) initSection('tq',TQS,'Trắc nghiệm lý thuyết');
+  if(id==='qt'&&!document.getElementById('qt')._init) initSection('qt',QS,'Bài tập luyện tập');
+}
+
+const LABEL={'bg-g':'Linking verb → ADJ','bg-r':'Động từ thường → ADV','bg-a':'Phân biệt đặc biệt','bg-p':'Nhận biết lý thuyết'};
+const CLR={'Linking verb → ADJ':'bg-g','Động từ thường → ADV':'bg-r','Phân biệt đặc biệt':'bg-a','Nhận biết lý thuyết':'bg-p'};
+
+const TQS=[
+  {q:"'look', 'seem', 'feel', 'become' thuộc nhóm từ nào?",opts:["Động từ hành động","Động từ nối (Linking verbs)","Trạng từ chỉ cách thức","Tính từ chỉ trạng thái"],ans:1,t:"bg-p",exp:"Đây là các <b>linking verbs (động từ nối)</b> — không diễn tả hành động, nối chủ ngữ với đặc điểm → đi với tính từ."},
+  {q:"Câu nào ĐÚNG?",opts:["She looks beautifully today.","She looks beautiful today.","She looks more beautifully than before.","She is looking beautifully."],ans:1,t:"bg-g",exp:"'looks' = linking verb → cần <b>tính từ</b>: <b>beautiful</b>. Không dùng 'beautifully' (trạng từ) sau linking verb."},
+  {q:"Câu nào ĐÚNG?",opts:["He drives careful.","He drives more careful than her.","He drives carefully.","He drives more careful."],ans:2,t:"bg-r",exp:"'drives' = động từ thường → cần <b>trạng từ</b>: <b>carefully</b>."},
+  {q:"'The soup tastes ______.' — Điền vào chỗ trống:",opts:["deliciously","more deliciously","delicious","most delicious"],ans:2,t:"bg-g",exp:"'tastes' = linking verb → cần <b>tính từ</b>: <b>delicious</b>."},
+  {q:"Từ nào vừa là tính từ vừa là trạng từ mà KHÔNG có dạng thêm '-ly'?",opts:["careful","quick","fast","slow"],ans:2,t:"bg-a",exp:"<b>fast</b> vừa là adj (a fast car) vừa là adv (he runs fast). Không tồn tại 'fastly'."},
+  {q:"'He hardly works' khác 'He works hard' ở điểm nào?",opts:["Cả hai đều có nghĩa chăm chỉ","'hardly' = hầu như không; 'hard' = chăm chỉ","'hardly' = chăm chỉ hơn 'hard'","Không có gì khác nhau"],ans:1,t:"bg-a",exp:"<b>hard</b> (adv) = chăm chỉ. <b>hardly</b> = hầu như không (almost not). Nghĩa trái ngược hoàn toàn!"},
+  {q:"Câu nào SAI?",opts:["She is a good student.","She studies well.","She looks good.","She feels goodly."],ans:3,t:"bg-a",exp:"'goodly' không tồn tại. Sau linking verb 'feels' → dùng tính từ: <b>She feels good</b>. Trạng từ của 'good' là <b>well</b>."},
+  {q:"'The music sounds ______.' — Điền đúng:",opts:["beautifully","beautiful","more beautifully","beauty"],ans:1,t:"bg-g",exp:"'sounds' = linking verb → cần <b>tính từ</b>: <b>beautiful</b>."},
+  {q:"Sau động từ nào thì PHẢI dùng trạng từ?",opts:["seem","become","run","feel"],ans:2,t:"bg-r",exp:"<b>run</b> là động từ hành động → cần trạng từ (e.g., He runs <b>fast</b>). 'seem', 'become', 'feel' đều là linking verbs → dùng tính từ."},
+  {q:"'She is a careful driver.' → Chuyển sang câu dùng trạng từ:",opts:["She drives careful.","She drives carefully.","She is driving carefully.","She drives more careful."],ans:1,t:"bg-r",exp:"'careful' (adj) → khi dùng với động từ 'drives' → phải chuyển sang trạng từ: <b>carefully</b>."},
+  {q:"Câu nào ĐÚNG ngữ pháp?",opts:["He became successfully after hard work.","He became successful after hard work.","He became success after hard work.","He became more successfully after hard work."],ans:1,t:"bg-g",exp:"'became' = linking verb → cần <b>tính từ</b>: <b>successful</b>."},
+  {q:"'good' và 'well' — cặp câu nào dùng ĐÚNG cả hai?",opts:["She is good. / She sings good.","She is good. / She sings well.","She feels well. / She sings good.","She looks well. / She drives good."],ans:1,t:"bg-a",exp:"<b>She is good</b> (linking verb + adj) ✓ &nbsp; <b>She sings well</b> (action verb + adv) ✓."},
+];
+
+const QS=[
+  {q:"She always drives ______ than her husband.",opts:["more careful","more carefully","carefuller","careful"],ans:1,t:"bg-r",exp:"Động từ 'drives' = động từ thường → cần <b>trạng từ</b>. 'careful' → 'carefully' (dài) → <b>more carefully</b>."},
+  {q:"He ______ than I expected.",opts:["spoke more fluent","spoke more fluently","speaks more fluent","spoken more fluently"],ans:1,t:"bg-r",exp:"'spoke' = động từ thường → trạng từ. 'fluent' → 'fluently' → <b>more fluently</b>."},
+  {q:"This coffee ______ than that one.",opts:["smells more good","smells better","smells more well","is more good"],ans:1,t:"bg-g",exp:"'smells' = linking verb → <b>tính từ</b>. 'good' bất quy tắc → <b>better</b>."},
+  {q:"She ______ in the class.",opts:["is the most careful","drives the most carefully","is the most carefully","drives the most careful"],ans:0,t:"bg-g",exp:"Mô tả đặc điểm → 'is' (linking verb) + tính từ: <b>the most careful</b>."},
+  {q:"He works ______ than anyone else in the office.",opts:["more hardly","more hard","harder","hardlier"],ans:2,t:"bg-r",exp:"'works' = động từ thường → trạng từ. 'hard' 1 âm tiết → <b>harder</b>. 'hardly' = hầu như không (nghĩa khác)."},
+  {q:"The streets ______ after the rain.",opts:["look more clean","look more cleanly","looked more cleanly","looked more clean"],ans:3,t:"bg-g",exp:"'looked' = linking verb → <b>tính từ</b>: <b>more clean</b>. Không dùng 'cleanly' sau linking verb."},
+  {q:"She ______ than her brother.",opts:["is more carefully","is more careful","drives more careful","sings more careful"],ans:1,t:"bg-g",exp:"'is' = to be → <b>tính từ</b>: <b>more careful</b>. Không dùng 'carefully' sau to be."},
+  {q:"Tom runs ______ than Nam.",opts:["more fast","more fastly","faster","fastlier"],ans:2,t:"bg-r",exp:"'runs' = động từ thường → trạng từ. 'fast' không có 'fastly'. 1 âm tiết → <b>faster</b>."},
+  {q:"The music ______ than I thought.",opts:["sounds more good","sounds more goodly","sounds better","sounds more well"],ans:2,t:"bg-g",exp:"'sounds' = linking verb → tính từ. 'good' bất quy tắc → <b>better</b>."},
+  {q:"He ______ as his sister.",opts:["doesn't sing as beautiful","doesn't sing as beautifully","isn't sing as beautifully","doesn't sing so beautiful"],ans:1,t:"bg-r",exp:"'sing' = động từ thường → <b>trạng từ</b>: <b>beautifully</b>. Cấu trúc: not as + adv + as."},
+  {q:"The children ______ at the party.",opts:["looked more happily","looked happier","looked more happily than","seemed more happily"],ans:1,t:"bg-g",exp:"'looked' = linking verb → tính từ. 'happy' tận -y → <b>happier</b>."},
+  {q:"My brother speaks English ______ than I do.",opts:["more fluent","fluenter","more fluently","most fluently"],ans:2,t:"bg-r",exp:"'speaks' = động từ thường → trạng từ. 'fluent' → 'fluently' (dài) → <b>more fluently</b>."},
+  {q:"'He works hard' — 'hard' trong câu này thuộc loại từ nào?",opts:["Tính từ","Trạng từ","Danh từ","Giới từ"],ans:1,t:"bg-a",exp:"'hard' sau động từ 'works' = <b>trạng từ</b>. Phân biệt: 'hardly' = hầu như không."},
+  {q:"'He hardly works' có nghĩa là:",opts:["Anh ấy làm việc chăm chỉ","Anh ấy hầu như không làm việc","Anh ấy làm việc vất vả","Anh ấy làm việc khó nhọc"],ans:1,t:"bg-a",exp:"<b>hardly</b> = hầu như không (almost not). Trái nghĩa hoàn toàn với <b>hard</b> = chăm chỉ."},
+  {q:"She ______ than before after the holiday.",opts:["looked more happily","looks more happy","looks happier","is looking more happily"],ans:2,t:"bg-g",exp:"'looks' = linking verb → tính từ. 'happy' → <b>happier</b>."},
+  {q:"During Tet, Vietnamese families visit pagodas ______ than on other occasions.",opts:["more frequent","more frequently","frequenter","frequentlier"],ans:1,t:"bg-r",exp:"'visit' = động từ thường → trạng từ. 'frequent' → 'frequently' (dài) → <b>more frequently</b>."},
+];
+
+const ST={};
+const PASS=75;
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwxlEZAqPiyJJv4L3YuvMiJwxqbGqNqk-8_WbTyetelo615GezYCuoQpdwrU8zQqqTN/exec';
+
+function initSection(id,qs,label){
+  const el=document.getElementById(id);
+  el._init=true; el._qs=qs; el._label=label;
+  if(!ST[id]) ST[id]={a:{},sc:0};
+  let h=`<div class="sbar"><div><div class="snum" id="sc-${id}">0/${qs.length}</div><div class="slbl">câu đúng</div></div><button class="rbtn" onclick="rstSection('${id}')">↺ Làm lại</button></div>`;
+  qs.forEach((q,i)=>{
+    const ll=LABEL[q.t]||'Bài tập';
+    h+=`<div class="qc"><div class="qm"><span class="qn">Câu ${i+1}</span><span class="badge ${q.t}">${ll}</span></div><div class="qt-text">${q.q}</div><div class="opts">`;
+    q.opts.forEach((o,j)=>{h+=`<button class="opt" id="op-${id}-${i}-${j}" onclick="pickQ('${id}',${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`;});
+    h+=`</div><div class="xp" id="ex-${id}-${i}">${q.exp}</div></div>`;
+  });
+  h+=`<div class="res" id="res-${id}"></div>`;
+  el.innerHTML=h;
+  // restore state if any
+  const s=ST[id];
+  if(Object.keys(s.a).length>0){
+    document.getElementById(`sc-${id}`).textContent=`${s.sc}/${qs.length}`;
+    Object.keys(s.a).forEach(qi=>{
+      const oi=s.a[qi]; const q=qs[qi];
+      document.querySelectorAll(`[id^="op-${id}-${qi}-"]`).forEach((b,j)=>{
+        b.classList.add('lk');
+        if(j===q.ans) b.classList.add('ok');
+        else if(j===oi) b.classList.add('no');
+      });
+      document.getElementById(`ex-${id}-${qi}`).classList.add('sh');
+    });
+    if(Object.keys(s.a).length===qs.length) buildResult(id);
+  }
+}
+
+function pickQ(id,qi,oi){
+  const s=ST[id];
+  if(s.a[qi]!==undefined) return;
+  s.a[qi]=oi;
+  const qs=document.getElementById(id)._qs;
+  const q=qs[qi];
+  if(q.ans===oi) s.sc++;
+  document.getElementById(`sc-${id}`).textContent=`${s.sc}/${qs.length}`;
+  document.querySelectorAll(`[id^="op-${id}-${qi}-"]`).forEach((b,j)=>{
+    b.classList.add('lk');
+    if(j===q.ans) b.classList.add('ok');
+    else if(j===oi) b.classList.add('no');
+  });
+  document.getElementById(`ex-${id}-${qi}`).classList.add('sh');
+  if(Object.keys(s.a).length===qs.length) buildResult(id);
+}
+
+function buildResult(id){
+  const s=ST[id];
+  const el=document.getElementById(id);
+  const qs=el._qs;
+  const rb=document.getElementById(`res-${id}`);
+  if(!rb) return;
+  const pct=Math.round(s.sc/qs.length*100);
+  const secLabel=el._label||id;
+  const errMap={};
+  qs.forEach((q,i)=>{
+    if(s.a[i]!==undefined&&s.a[i]!==q.ans){
+      const lbl=LABEL[q.t]||'Bài tập';
+      errMap[lbl]=(errMap[lbl]||0)+1;
+    }
+  });
+  const errKeys=Object.keys(errMap);
+  const errStr=errKeys.map(k=>`${k}: ${errMap[k]} lỗi`).join(', ')||'Không có lỗi';
+  let cls='fail',msg='Chưa đạt. Cần ôn lại lý thuyết!',sub='Mục tiêu: 75% trở lên để qua chuyên đề.';
+  if(pct>=90){cls='pass';msg='Xuất sắc! Em nắm rất vững kiến thức này 🎉';sub='Tiếp tục ôn các chuyên đề khác nhé!';}
+  else if(pct>=PASS){cls='pass';msg='Đạt yêu cầu! Phân biệt tốt adj và adv.';sub='Ôn thêm các câu sai để hoàn thiện.';}
+  else if(pct>=50){cls='warn2';msg='Gần đạt. Chú ý thêm phần linking verbs.';sub='Xem lại lý thuyết và làm lại.';}
+  let errHtml='';
+  if(errKeys.length){
+    errHtml=`<div class="res-err"><h4>Dạng hay sai</h4>`;
+    errKeys.forEach(k=>{errHtml+=`<span class="badge ${CLR[k]||'bg-a'}" style="margin:2px">${k} <b>(${errMap[k]} lỗi)</b></span>`;});
+    errHtml+=`</div>`;
+  }
+  // encode for onclick
+  const esc=s=>s.replace(/'/g,"\\'");
+  let btns=`<div class="res-actions">
+    <button class="res-btn btn-retry" onclick="rstSection('${id}')">↺ Làm lại</button>
+    <button class="res-btn btn-sheet" onclick="exportSheet('${id}','${esc(secLabel)}','${esc(errStr)}',${s.sc},${qs.length},${pct})">📊 Xuất kết quả Google Sheets</button>`;
+  if(errKeys.length){
+    btns+=`<button class="res-btn btn-review" onclick="openReview('${id}')">⚠️ Xem lỗi sai</button>
+    <button class="res-btn btn-review" onclick="openPractice('${id}')">🔁 Luyện lại phần hay sai</button>`;
+  }
+  btns+=`</div>`;
+  rb.className=`res sh ${cls}`;
+  rb.innerHTML=`<div style="margin-bottom:.5rem"><div class="res-sc">${s.sc}/${qs.length} câu đúng (${pct}%)</div><div class="res-msg">${msg}</div><div class="res-sub">${sub}</div></div>${errHtml}${btns}`;
+  rb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function rstSection(id){
+  ST[id]={a:{},sc:0};
+  const map={tq:TQS,qt:QS};
+  const labels={tq:'Trắc nghiệm lý thuyết',qt:'Bài tập luyện tập'};
+  document.getElementById(id)._init=false;
+  initSection(id,map[id]||[],labels[id]||id);
+}
+
+// EXPORT
+function exportSheet(id,secLabel,errStr,correct,total,pct){
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('vi-VN')+' '+now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+  const payload={time:dateStr,name:userName,topic:userTopic,section:secLabel,correct,total,pct,errors:errStr};
+  showExportModal(payload,'sending');
+  fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(()=>showExportModal(payload,'done'))
+    .catch(()=>showExportModal(payload,'error'));
+}
+
+function showExportModal(d,state){
+  const ex=document.getElementById('export-modal');if(ex)ex.remove();
+  const scoreBg=d.pct>=75?'#E5F4ED':d.pct>=50?'#FAEEDA':'#FCEBEB';
+  const scoreColor=d.pct>=75?'#155535':d.pct>=50?'#633806':'#791F1F';
+  let st='';
+  if(state==='sending') st=`<div style="display:flex;align-items:center;gap:8px;background:#EBF3FC;border:1px solid #BADAF5;border-radius:8px;padding:.8rem 1rem;font-size:13px;color:#1A5FA8"><span style="width:16px;height:16px;border:2px solid #1A5FA8;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;display:inline-block"></span>Đang gửi kết quả lên Google Sheets...</div>`;
+  else if(state==='done') st=`<div style="display:flex;align-items:center;gap:8px;background:#E5F4ED;border:1px solid #7DD4B0;border-radius:8px;padding:.8rem 1rem;font-size:13px;color:#155535;font-weight:600">✅ Đã ghi thành công vào Google Sheets!</div>`;
+  else st=`<div style="background:#FCEBEB;border:1px solid #F0A0A0;border-radius:8px;padding:.8rem 1rem;font-size:13px;color:#791F1F">❌ Gửi thất bại. Kiểm tra lại Apps Script.</div>`;
+  const m=document.createElement('div');
+  m.id='export-modal';
+  m.style.cssText='position:fixed;inset:0;background:rgba(20,18,15,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem';
+  m.innerHTML=`<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  <div style="background:#fff;border-radius:14px;max-width:480px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.2);overflow:hidden">
+    <div style="padding:1rem 1.3rem;background:#EBF3FC;border-bottom:1px solid #BADAF5;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-weight:700;color:#1A5FA8;font-size:14px">📊 Kết quả bài làm</span>
+      <button onclick="document.getElementById('export-modal').remove()" style="border:1px solid #BADAF5;border-radius:6px;background:transparent;cursor:pointer;padding:3px 9px;font-size:12px;color:#1A5FA8">✕ Đóng</button>
+    </div>
+    <div style="padding:1.2rem 1.3rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem">
+        <div style="background:#F7F6F2;border-radius:8px;padding:.7rem .9rem"><div style="font-size:10px;color:#9C9A93;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Họ tên</div><div style="font-size:14px;font-weight:700;margin-top:3px">${d.name}</div></div>
+        <div style="background:#F7F6F2;border-radius:8px;padding:.7rem .9rem"><div style="font-size:10px;color:#9C9A93;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Chuyên đề</div><div style="font-size:12px;font-weight:600;margin-top:3px">${d.topic}</div></div>
+        <div style="background:#F7F6F2;border-radius:8px;padding:.7rem .9rem"><div style="font-size:10px;color:#9C9A93;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Bài làm</div><div style="font-size:12px;font-weight:600;margin-top:3px">${d.section}</div></div>
+        <div style="background:${scoreBg};border-radius:8px;padding:.7rem .9rem"><div style="font-size:10px;color:#9C9A93;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Kết quả</div><div style="font-size:20px;font-weight:700;color:${scoreColor};margin-top:3px">${d.correct}/${d.total} <span style="font-size:13px">(${d.pct}%)</span></div></div>
+      </div>
+      ${d.errors!=='Không có lỗi'
+        ?`<div style="background:#FAEEDA;border:1px solid #FAC775;border-radius:8px;padding:.7rem .9rem;margin-bottom:1rem;font-size:13px;color:#633806"><b>Lỗi theo dạng:</b> ${d.errors}</div>`
+        :`<div style="background:#E5F4ED;border:1px solid #7DD4B0;border-radius:8px;padding:.65rem .9rem;margin-bottom:1rem;font-size:13px;color:#155535"><b>🎉 Không có lỗi sai!</b></div>`}
+      ${st}
+      <div style="font-size:11px;color:#9C9A93;margin-top:.8rem;text-align:center">⏱ ${d.time}</div>
+    </div>
+  </div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m)m.remove();});
+}
+
+// REVIEW
+function openReview(id){
+  const s=ST[id];const qs=document.getElementById(id)._qs||[];
+  const wrong=qs.map((q,i)=>({q,i,chosen:s.a[i]})).filter(x=>x.chosen!==undefined&&x.chosen!==x.q.ans);
+  if(!wrong.length){alert('Không có lỗi sai!');return;}
+  const groups={};
+  wrong.forEach(({q,chosen})=>{const lbl=LABEL[q.t]||'Bài tập';if(!groups[lbl])groups[lbl]=[];groups[lbl].push({q,chosen});});
+  let html=`<div class="rv-lbl">Tổng ${wrong.length} câu sai</div>`;
+  Object.keys(groups).forEach(grp=>{
+    html+=`<div style="font-size:12px;font-weight:700;color:var(--text2);margin:.8rem 0 .4rem">${grp} (${groups[grp].length} câu)</div>`;
+    groups[grp].forEach(({q,chosen})=>{
+      html+=`<div class="rv-qc"><div class="rv-q">${q.q}</div><div class="rv-ans rv-wrong">✗ Bạn chọn: ${String.fromCharCode(65+chosen)}. ${q.opts[chosen]}</div><div class="rv-ans rv-correct">✓ Đáp án đúng: ${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</div><div class="rv-exp">${q.exp}</div></div>`;
+    });
+  });
+  document.getElementById('review-body').innerHTML=html;
+  document.getElementById('review-screen').style.display='block';
+  document.body.style.overflow='hidden';
+}
+function closeReview(){document.getElementById('review-screen').style.display='none';document.body.style.overflow='';}
+
+// PRACTICE
+function openPractice(id){
+  const s=ST[id];const qs=document.getElementById(id)._qs||[];
+  const wrongQs=qs.filter((q,i)=>s.a[i]!==undefined&&s.a[i]!==q.ans);
+  if(!wrongQs.length){alert('Không có câu sai!');return;}
+  const shuffled=[...wrongQs].sort(()=>Math.random()-.5);
+  const pst={a:{},sc:0};
+  document.getElementById('practice-screen').style.display='block';
+  document.body.style.overflow='hidden';
+  let h=`<div class="sbar" style="margin-bottom:.8rem"><div><div class="snum" id="psc">0/${shuffled.length}</div><div class="slbl">câu đúng</div></div></div>`;
+  shuffled.forEach((q,i)=>{
+    const ll=LABEL[q.t]||'Bài tập';
+    h+=`<div class="qc"><div class="qm"><span class="qn">Câu ${i+1}</span><span class="badge ${q.t}">${ll}</span></div><div class="qt-text">${q.q}</div><div class="opts">`;
+    q.opts.forEach((o,j)=>{h+=`<button class="opt" id="pr-${i}-${j}" onclick="pickP(${i},${j},${q.ans},'pr-${i}',${shuffled.length})">${String.fromCharCode(65+j)}. ${o}</button>`;});
+    h+=`</div><div class="xp" id="prx-${i}">${q.exp}</div></div>`;
+  });
+  const pb=document.getElementById('practice-body');
+  pb.innerHTML=h;pb._pst=pst;
+}
+function pickP(qi,oi,ans,prefix,total){
+  const pb=document.getElementById('practice-body');const pst=pb._pst;
+  if(pst.a[qi]!==undefined)return;
+  pst.a[qi]=oi;if(oi===ans)pst.sc++;
+  document.getElementById('psc').textContent=`${pst.sc}/${total}`;
+  for(let j=0;j<4;j++){const b=document.getElementById(`${prefix}-${j}`);if(!b)continue;b.classList.add('lk');if(j===ans)b.classList.add('ok');else if(j===oi)b.classList.add('no');}
+  document.getElementById(`prx-${qi}`).classList.add('sh');
+}
+function closePractice(){document.getElementById('practice-screen').style.display='none';document.body.style.overflow='';}
+</script>
+</body>
+</html>
